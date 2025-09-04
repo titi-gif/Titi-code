@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Titi code</title>
+
+    <!-- Favicon onglet: emoji 💻 rendu en SVG (aucun fichier externe) -->
+    <link rel="icon" type="image/svg+xml"
+      href='data:image/svg+xml;utf8,
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="%232563eb"/>
+  <text x="50%" y="50%" dominant-baseline="central" text-anchor="middle"
+        font-size="40"
+        font-family="Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, EmojiOne Color, sans-serif">💻</text>
+</svg>'>
+
+    <!-- Couleur d’habillage navigateur -->
+    <meta name="theme-color" content="#2563eb" />
+
+    <link rel="stylesheet" href="./style.css" />
+
+    <!-- CodeMirror 5 (CDN) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5/lib/codemirror.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5/theme/dracula.css">
+    <script src="https://cdn.jsdelivr.net/npm/codemirror@5/lib/codemirror.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/codemirror@5/mode/xml/xml.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/codemirror@5/mode/javascript/javascript.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/codemirror@5/mode/css/css.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/codemirror@5/mode/htmlmixed/htmlmixed.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/codemirror@5/mode/python/python.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="left">
+        <strong id="folderName">Aucun dossier</strong>
+        <span id="permBadge" class="badge" hidden>Lecture seule</span>
+      </div>
+      <nav class="actions">
+        <button id="openFolder">Ouvrir un dossier</button>
+        <input id="dirInput" type="file" webkitdirectory hidden />
+        <button id="newFile">Nouveau fichier</button>
+        <button id="run" title="Ctrl/Cmd + Enter">Exécuter ▶</button>
+        <button id="openExternal" title="Ouvrir dans un nouvel onglet">Ouvrir dans un onglet</button>
+        <button id="downloadHtml" title="Télécharger l’aperçu">Télécharger</button>
+        <button id="reset">Réinitialiser</button>
+      </nav>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <div class="sidebar-head">
+          <span>Fichiers</span>
+          <div class="file-actions">
+            <button id="renameFile" title="Renommer (F2)" disabled>Renommer</button>
+            <button id="deleteFile" title="Supprimer (Suppr)" disabled>Supprimer</button>
+          </div>
+        </div>
+        <ul id="fileList" class="file-list" role="tree"></ul>
+      </aside>
+
+      <section class="editor-pane">
+        <div id="ed" class="editor"></div>
+      </section>
+    </main>
+
+    <div id="preview" class="preview hidden" aria-hidden="true">
+      <div class="preview-bar">
+        <button id="back">← Retour au code</button>
+      </div>
+      <iframe id="frame" sandbox="allow-scripts"></iframe>
+    </div>
+
+    <footer class="status">
+      <span id="status">Prêt</span>
+      <span class="hint">Astuce: Ctrl/Cmd + Enter pour exécuter</span>
+    </footer>
+
+    <!-- Ton script d’app existant -->
+    <script src="./main.js"></script>
+  </body>
+</html>
